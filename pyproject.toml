@@ -1,0 +1,17 @@
+[project]
+name = "trip-weather-pwa"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.4",
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pdoc>=16.0.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
