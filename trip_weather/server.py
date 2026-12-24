@@ -1,6 +1,7 @@
 """FastAPI application serving the Trip Weather API and PWA frontend."""
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from trip_weather.analysis import summarize_trip_weather
 from trip_weather.api import fetch_historical_daily, search_cities
 
@@ -29,3 +30,6 @@ def api_trip_weather(
         return summarize_trip_weather(daily, (start_month, start_day), (end_month, end_day), lang=lang)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
