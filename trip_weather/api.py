@@ -16,8 +16,8 @@ def search_cities(query: str, lang: str = "en", count: int = 5) -> list[dict]:
     response.raise_for_status()
     return response.json().get("results", [])
 
+
 from datetime import date
-# ...keep GEOCODING_URL and search_cities() above...
 
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
