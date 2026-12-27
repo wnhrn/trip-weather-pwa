@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #111111;
+  background-color: #2c4a52;
+  background-image: linear-gradient(160deg, #355c67 0%, #1c313a 100%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Top translucent header bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  background: rgba(60, 60, 60, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+header h1 {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+#lang-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Main centered column */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* Search bar + black/gold icon button */
+.search-group {
+  display: flex;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.search-group input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  color: #111111;
+  background: #ffffff;
+}
+
+.search-group input::placeholder {
+  color: #555555;
+}
+
+#search-btn {
+  width: 56px;
+  background: #000000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#search-btn:hover {
+  opacity: 0.85;
+}
+
+#search-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke: #b99e5b;
+}
+
+/* City selector dropdown (appears after search) */
+#city-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  color: #111111;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Date picker fields */
+.date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.date-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.date-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.95rem 2.75rem 0.95rem 1rem;
+  font-size: 1rem;
+  color: #111111;
+  font-family: inherit;
+}
+
+.date-field input::placeholder {
+  color: #444444;
+}
+
+/* Hide default browser calendar icon so only our custom icon shows */
+.date-field input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 0.9rem;
+  width: 22px;
+  height: 22px;
+  stroke: #222222;
+  pointer-events: none;
+}
+
+/* Solid black primary action button */
+#analyze-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 2px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+#analyze-btn:hover {
+  opacity: 0.9;
+}
+
+#analyze-btn:active {
+  transform: scale(0.99);
+}
+
+/* Weather results card */
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid #111111;
+  border-radius: 6px;
+  padding: 1.15rem 1.25rem;
+  line-height: 1.6;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.card small {
+  color: #475569;
+}
+
+/* Bottom attribution footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+footer a {
+  color: #ffffff;
+  text-decoration: underline;
+}
