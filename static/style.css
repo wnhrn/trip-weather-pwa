@@ -235,3 +235,16 @@ footer a {
   color: #ffffff;
   text-decoration: underline;
 }
+
+/* Disabled button & loading feedback */
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.loading {
+  text-align: center;
+  color: #334155;
+  font-weight: 500;
+  padding: 0.25rem 0;
+}
