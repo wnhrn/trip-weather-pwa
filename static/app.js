@@ -31,8 +31,8 @@ document.getElementById("analyze-btn").addEventListener("click", async () => {
   box.innerHTML = `
     <h3>${city.name}</h3>
     <p><strong>Avg High:</strong> ${s.avg_high_c}°C | <strong>Avg Low:</strong> ${s.avg_low_c}°C</p>
+    <p><strong>Record High:</strong> ${s.record_high_c}°C | <strong>Record Low:</strong> ${s.record_low_c}°C</p>
     <p><strong>Rainy Day Chance:</strong> ${s.rain_chance_pct}% | <strong>Typical:</strong> ${s.typical_weather}</p>
-    <p><strong>Packing Tips:</strong></p>
-    <ul>${s.packing_tips.map((tip) => `<li>${tip}</li>`).join("")}</ul>
+    <p><small>Based on ${s.days_analyzed} historical days</small></p>
   `;
 });
