@@ -43,3 +43,17 @@ def fetch_historical_daily(
     response = httpx.get(ARCHIVE_URL, params=params, timeout=15.0)
     response.raise_for_status()
     return response.json()["daily"]
+	
+BING_PHOTO_URL = "https://www.bing.com/HPImageArchive.aspx"
+
+
+def fetch_bing_daily_photo(market: str = "en-US") -> dict:
+    """Fetch today's Bing daily background image URL and copyright credit."""
+    params = {"format": "js", "idx": 0, "n": 1, "mkt": market}
+    response = httpx.get(BING_PHOTO_URL, params=params, timeout=10.0)
+    response.raise_for_status()
+    image = response.json()["images"][0]
+    return {
+        "url": f"https://www.bing.com{image['url']}",
+        "copyright": image.get("copyright", "Bing Daily Photo"),
+    }

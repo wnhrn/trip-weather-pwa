@@ -3,7 +3,7 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
 from trip_weather.analysis import summarize_trip_weather
-from trip_weather.api import fetch_historical_daily, search_cities
+from trip_weather.api import fetch_bing_daily_photo, fetch_historical_daily, search_cities
 
 app = FastAPI(title="Historical Trip Weather Planner")
 
@@ -30,6 +30,16 @@ def api_trip_weather(
         return summarize_trip_weather(daily, (start_month, start_day), (end_month, end_day), lang=lang)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/daily-photo")
+def api_daily_photo(lang: str = "en"):
+    """Return the Bing daily background photo URL."""
+    market = "zh-CN" if lang == "zh" else "en-US"
+    try:
+        return fetch_bing_daily_photo(market=market)
+    except Exception:
+        return {"url": "", "copyright": ""}
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
