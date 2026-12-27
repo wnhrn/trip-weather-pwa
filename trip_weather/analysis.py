@@ -1,6 +1,20 @@
+"""Historical weather filtering, statistics, and packing recommendations."""
+
 from collections import Counter
 from datetime import date
 from trip_weather.i18n import describe_weather_code
+
+
+def is_in_trip_window(day_str: str, start_mmdd: tuple[int, int], end_mmdd: tuple[int, int]) -> bool:
+    """Check whether an ISO date string falls inside a (month, day) window.
+
+    Handles windows that wrap across New Year's Eve (e.g. Dec 28 to Jan 3).
+    """
+    d = date.fromisoformat(day_str)
+    mmdd = (d.month, d.day)
+    if start_mmdd <= end_mmdd:
+        return start_mmdd <= mmdd <= end_mmdd
+    return mmdd >= start_mmdd or mmdd <= end_mmdd
 
 
 def summarize_trip_weather(
